@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SreenivasHub - Order Food Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E23744;
+            --primary-dark: #CB202D;
+            --secondary: #FFC107;
+            --success: #48C479;
+            --dark: #1C1C1C;
+            --text: #333333;
+            --text-light: #828282;
+            --bg: #F8F8F8;
+            --white: #FFFFFF;
+            --border: #E8E8E8;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            padding: 1rem 5%;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .location-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .location-selector:hover {
+            background: #E8E8E8;
+        }
+
+        .location-icon {
+            font-size: 1.2rem;
+        }
+
+        .location-text {
+            font-size: 0.9rem;
+        }
+
+        .location-name {
+            font-weight: 600;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #FFF1F3 0%, #FFE5E8 100%);
+            padding: 3rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🍕';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            right: -5rem;
+            top: -5rem;
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .filters::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filters::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .filter-chip {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            background: var(--white);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Restaurant Grid */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .restaurant-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .restaurant-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--white);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            box-shadow: var(--shadow);
+        }
+
+        .discount-badge {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .restaurant-info {
+            padding: 1.2rem;
+        }
+
+        .restaurant-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .restaurant-cuisines {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+
+        .restaurant-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--success);
+            color: var(--white);
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .delivery-info {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Cart Button */
+        .cart-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(226, 55, 68, 0.3);
+            transition: all 0.3s;
+            z-index: 99;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(226, 55, 68, 0.4);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary);
+            color: var(--dark);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 0.8rem 1rem;
+            box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item:hover {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 1;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            background: var(--bg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Menu Items */
+        .menu-category {
+            margin-bottom: 2rem;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #E8E8E8;
+        }
+
+        .item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-value {
+            color: var(--white);
+            font-weight: 700;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Cart */
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 12px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--text-light);
+        }
+
+        .cart-summary {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid var(--border);
+            padding-top: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .search-bar {
+                display: none;
+            }
+
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                gap: 0.5rem;
+            }
+
+            .filter-chip {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-cart-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .veg-icon, .nonveg-icon {
+            width: 16px;
+            height: 16px;
+            border: 2px solid;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+        }
+
+        .veg-icon {
+            border-color: var(--success);
+        }
+
+        .veg-icon::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .nonveg-icon {
+            border-color: var(--primary);
+        }
+
+        .nonveg-icon::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 7px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">🍽️ FoodieHub</div>
+            
+            <div class="location-selector" onclick="changeLocation()">
+                <span class="location-icon">📍</span>
+                <div class="location-text">
+                    <div class="location-name">Banjara Hills, Hyderabad</div>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search for restaurants, cuisines or dishes..." id="searchInput">
+            </div>
+
+            <div class="header-actions">
+                <div class="user-avatar" onclick="showProfile()">SK</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Order food from favourite restaurants near you</h1>
+            <p class="hero-subtitle">Get your food delivered in 30 minutes or less</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-chip active" onclick="filterBy('all')">All</div>
+            <div class="filter-chip" onclick="filterBy('rating')">Rating 4.0+</div>
+            <div class="filter-chip" onclick="filterBy('fast')">Fast Delivery</div>
+            <div class="filter-chip" onclick="filterBy('offers')">Great Offers</div>
+            <div class="filter-chip" onclick="filterBy('veg')">Pure Veg</div>
+            <div class="filter-chip" onclick="filterBy('new')">New on FoodieHub</div>
+        </div>
+
+        <!-- Restaurants -->
+        <h2 class="section-title">Top Restaurants</h2>
+        <div class="restaurant-grid" id="restaurantGrid">
+            <!-- Restaurants will be dynamically loaded -->
+        </div>
+    </div>
+
+    <!-- Cart Button -->
+    <button class="cart-btn" onclick="openCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">🔍</div>
+            <div class="nav-label">Search</div>
+        </div>
+        <div class="nav-item" onclick="openCart()">
+            <div class="nav-icon">🛒</div>
+            <div class="nav-label">Cart</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">📦</div>
+            <div class="nav-label">Orders</div>
+        </div>
+        <div class="nav-item" onclick="showProfile()">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Profile</div>
+        </div>
+    </div>
+
+    <!-- Restaurant Menu Modal -->
+    <div class="modal" id="menuModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="restaurantName">Restaurant Menu</div>
+                <button class="close-modal" onclick="closeModal('menu')">×</button>
+            </div>
+            <div class="modal-body" id="menuContent">
+                <!-- Menu items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Your Cart</div>
+                <button class="close-modal" onclick="closeModal('cart')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems"></div>
+                <div class="cart-summary" id="cartSummary"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Restaurant Data
+        const restaurants = [
+            {
+                id: 1,
+                name: "Paradise Biryani",
+                cuisines: "Biryani, Hyderabadi, Mughlai",
+                rating: 4.3,
+                deliveryTime: "35-40 min",
+                icon: "🍛",
+                badge: "Bestseller",
+                discount: "50% OFF up to ₹100",
+                gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                menu: [
+                    { id: 1, name: "Chicken Biryani", price: 280, desc: "Aromatic basmati rice with tender chicken", icon: "🍛", veg: false, category: "Biryanis" },
+                    { id: 2, name: "Mutton Biryani", price: 350, desc: "Flavorful mutton pieces with spices", icon: "🍛", veg: false, category: "Biryanis" },
+                    { id: 3, name: "Veg Biryani", price: 220, desc: "Mixed vegetables in aromatic rice", icon: "🍛", veg: true, category: "Biryanis" },
+                    { id: 4, name: "Chicken 65", price: 240, desc: "Spicy deep fried chicken", icon: "🍗", veg: false, category: "Starters" },
+                    { id: 5, name: "Raita", price: 80, desc: "Cool yogurt with cucumber", icon: "🥗", veg: true, category: "Sides" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Pizza Hut",
+                cuisines: "Pizza, Fast Food, Italian",
+                rating: 4.1,
+                deliveryTime: "25-30 min",
+                icon: "🍕",
+                badge: "Top Rated",
+                discount: "60% OFF",
+                gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+                menu: [
+                    { id: 6, name: "Margherita Pizza", price: 299, desc: "Classic cheese pizza", icon: "🍕", veg: true, category: "Pizzas" },
+                    { id: 7, name: "Pepperoni Pizza", price: 399, desc: "Loaded with pepperoni", icon: "🍕", veg: false, category: "Pizzas" },
+                    { id: 8, name: "Veggie Supreme", price: 349, desc: "Fresh vegetables on cheese", icon: "🍕", veg: true, category: "Pizzas" },
+                    { id: 9, name: "Garlic Bread", price: 129, desc: "Crispy garlic bread sticks", icon: "🥖", veg: true, category: "Sides" },
+                    { id: 10, name: "Coca Cola", price: 60, desc: "Chilled soft drink", icon: "🥤", veg: true, category: "Beverages" }
+                ]
+            },
+            {
+                id: 3,
+                name: "McDonald's",
+                cuisines: "Burgers, Fast Food, American",
+                rating: 4.4,
+                deliveryTime: "20-25 min",
+                icon: "🍔",
+                badge: "Popular",
+                discount: "Free delivery",
+                gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+                menu: [
+                    { id: 11, name: "McChicken Burger", price: 180, desc: "Crispy chicken patty burger", icon: "🍔", veg: false, category: "Burgers" },
+                    { id: 12, name: "McVeggie", price: 150, desc: "Vegetarian burger", icon: "🍔", veg: true, category: "Burgers" },
+                    { id: 13, name: "French Fries", price: 90, desc: "Golden crispy fries", icon: "🍟", veg: true, category: "Sides" },
+                    { id: 14, name: "McFlurry Oreo", price: 120, desc: "Ice cream with Oreo bits", icon: "🍦", veg: true, category: "Desserts" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Domino's Pizza",
+                cuisines: "Pizza, Italian, Fast Food",
+                rating: 4.2,
+                deliveryTime: "30-35 min",
+                icon: "🍕",
+                badge: "Trending",
+                discount: "40% OFF",
+                gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+                menu: [
+                    { id: 15, name: "Farmhouse Pizza", price: 349, desc: "Loaded with fresh veggies", icon: "🍕", veg: true, category: "Pizzas" },
+                    { id: 16, name: "Chicken Dominator", price: 449, desc: "Double chicken toppings", icon: "🍕", veg: false, category: "Pizzas" },
+                    { id: 17, name: "Cheese Burst", price: 399, desc: "Extra cheese filled crust", icon: "🍕", veg: true, category: "Pizzas" },
+                    { id: 18, name: "Pasta Italiano", price: 199, desc: "Creamy white sauce pasta", icon: "🍝", veg: true, category: "Pasta" }
+                ]
+            },
+            {
+                id: 5,
+                name: "KFC",
+                cuisines: "Chicken, Fast Food, Fried",
+                rating: 4.0,
+                deliveryTime: "25-30 min",
+                icon: "🍗",
+                badge: "Fast",
+                discount: "Buy 1 Get 1",
+                gradient: "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
+                menu: [
+                    { id: 19, name: "Zinger Burger", price: 199, desc: "Crispy zinger chicken", icon: "🍔", veg: false, category: "Burgers" },
+                    { id: 20, name: "Chicken Popcorn", price: 169, desc: "Bite-sized chicken pieces", icon: "🍗", veg: false, category: "Snacks" },
+                    { id: 21, name: "Hot Wings", price: 189, desc: "Spicy chicken wings", icon: "🍗", veg: false, category: "Snacks" },
+                    { id: 22, name: "Veg Rice Bowl", price: 149, desc: "Rice with veggies", icon: "🍚", veg: true, category: "Rice Bowls" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Subway",
+                cuisines: "Sandwiches, Healthy, Salads",
+                rating: 4.3,
+                deliveryTime: "20-25 min",
+                icon: "🥪",
+                badge: "Healthy",
+                discount: "30% OFF",
+                gradient: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+                menu: [
+                    { id: 23, name: "Chicken Teriyaki Sub", price: 220, desc: "Grilled chicken with teriyaki", icon: "🥪", veg: false, category: "Subs" },
+                    { id: 24, name: "Veggie Delite", price: 180, desc: "Fresh vegetables sub", icon: "🥪", veg: true, category: "Subs" },
+                    { id: 25, name: "Paneer Tikka Sub", price: 200, desc: "Spicy paneer tikka", icon: "🥪", veg: true, category: "Subs" },
+                    { id: 26, name: "Classic Salad", price: 160, desc: "Fresh garden salad", icon: "🥗", veg: true, category: "Salads" }
+                ]
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Load restaurants
+        function loadRestaurants() {
+            const grid = document.getElementById('restaurantGrid');
+            const filteredRestaurants = filterRestaurants();
+            
+            grid.innerHTML = filteredRestaurants.map(restaurant => `
+                <div class="restaurant-card" onclick="openRestaurantMenu(${restaurant.id})">
+                    <div class="restaurant-image" style="background: ${restaurant.gradient}">
+                        <div style="font-size: 5rem;">${restaurant.icon}</div>
+                        <div class="restaurant-badge">${restaurant.badge}</div>
+                        ${restaurant.discount ? `<div class="discount-badge">${restaurant.discount}</div>` : ''}
+                    </div>
+                    <div class="restaurant-info">
+                        <div class="restaurant-name">${restaurant.name}</div>
+                        <div class="restaurant-cuisines">${restaurant.cuisines}</div>
+                        <div class="restaurant-meta">
+                            <div class="rating">⭐ ${restaurant.rating}</div>
+                            <div class="delivery-info">🕐 ${restaurant.deliveryTime}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter restaurants
+        function filterRestaurants() {
+            if (currentFilter === 'all') return restaurants;
+            if (currentFilter === 'rating') return restaurants.filter(r => r.rating >= 4.0);
+            if (currentFilter === 'fast') return restaurants.filter(r => parseInt(r.deliveryTime) <= 30);
+            if (currentFilter === 'offers') return restaurants.filter(r => r.discount);
+            if (currentFilter === 'veg') return restaurants.filter(r => r.menu.every(item => item.veg));
+            if (currentFilter === 'new') return restaurants.slice(0, 2);
+            return restaurants;
+        }
+
+        // Filter by category
+        function filterBy(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+            event.target.classList.add('active');
+            loadRestaurants();
+        }
+
+        // Open restaurant menu
+        function openRestaurantMenu(restaurantId) {
+            const restaurant = restaurants.find(r => r.id === restaurantId);
+            document.getElementById('restaurantName').textContent = restaurant.name;
+            
+            // Group menu by category
+            const categories = {};
+            restaurant.menu.forEach(item => {
+                if (!categories[item.category]) {
+                    categories[item.category] = [];
+                }
+                categories[item.category].push(item);
+            });
+
+            const menuContent = document.getElementById('menuContent');
+            menuContent.innerHTML = Object.entries(categories).map(([category, items]) => `
+                <div class="menu-category">
+                    <h3 class="category-title">${category}</h3>
+                    ${items.map(item => {
+                        const cartItem = cart.find(c => c.id === item.id);
+                        const quantity = cartItem ? cartItem.quantity : 0;
+                        
+                        return `
+                            <div class="menu-item">
+                                <div class="item-image" style="background: ${restaurant.gradient}">${item.icon}</div>
+                                <div class="item-info">
+                                    <div class="item-name">
+                                        <span class="${item.veg ? 'veg-icon' : 'nonveg-icon'}"></span>
+                                        ${item.name}
+                                    </div>
+                                    <div class="item-desc">${item.desc}</div>
+                                    <div class="item-price">₹${item.price}</div>
+                                </div>
+                                <div class="item-actions">
+                                    ${quantity === 0 ? 
+                                        `<button class="add-btn" onclick="addToCart(${item.id}, '${restaurant.name}')">ADD</button>` :
+                                        `<div class="quantity-control">
+                                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                            <span class="qty-value">${quantity}</span>
+                                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                        </div>`
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `).join('');
+
+            openModal('menu');
+        }
+
+        // Add to cart
+        function addToCart(itemId, restaurantName) {
+            const restaurant = restaurants.find(r => r.menu.some(m => m.id === itemId));
+            const item = restaurant.menu.find(m => m.id === itemId);
+            
+            cart.push({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                restaurant: restaurantName,
+                quantity: 1
+            });
+            
+            updateCart();
+            openRestaurantMenu(restaurant.id);
+        }
+
+        // Update quantity
+        function updateQuantity(itemId, change) {
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            
+            updateCart();
+            
+            // Refresh current menu if open
+            const menuModal = document.getElementById('menuModal');
+            if (menuModal.classList.contains('active')) {
+                const restaurant = restaurants.find(r => r.menu.some(m => m.id === itemId));
+                openRestaurantMenu(restaurant.id);
+            }
+        }
+
+        // Update cart display
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            updateCartModal();
+        }
+
+        // Update cart modal
+        function updateCartModal() {
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartSummary.innerHTML = '';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name} x ${item.quantity}</div>
+                        <div class="cart-item-price">₹${item.price} each</div>
+                    </div>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                        <span class="qty-value">${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryFee = 40;
+            const gst = subtotal * 0.05;
+            const total = subtotal + deliveryFee + gst;
+
+            cartSummary.innerHTML = `
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span>₹${deliveryFee.toFixed(2)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>GST (5%)</span>
+                    <span>₹${gst.toFixed(2)}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>₹${total.toFixed(2)}</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            `;
+        }
+
+        // Open cart
+        function openCart() {
+            updateCartModal();
+            openModal('cart');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 40 + (cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 0.05);
+            alert(`Order placed successfully!\n\nTotal: ₹${total.toFixed(2)}\n\nYour food will be delivered in 30-35 minutes. 🎉`);
+            
+            cart = [];
+            updateCart();
+            closeModal('cart');
+        }
+
+        // Modal functions
+        function openModal(modalName) {
+            document.getElementById(modalName + 'Modal').classList.add('active');
+        }
+
+        function closeModal(modalName) {
+            document.getElementById(modalName + 'Modal').classList.remove('active');
+        }
+
+        // Other functions
+        function changeLocation() {
+            alert('Location change functionality coming soon!');
+        }
+
+        function showProfile() {
+            alert('Profile:\n\nName: Suresh Kumar\nEmail: suresh@example.com\nPhone: +91 98765 43210');
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredRestaurants = restaurants.filter(r => 
+                r.name.toLowerCase().includes(searchTerm) || 
+                r.cuisines.toLowerCase().includes(searchTerm)
+            );
+            
+            const grid = document.getElementById('restaurantGrid');
+            if (searchTerm === '') {
+                loadRestaurants();
+            } else {
+                grid.innerHTML = filteredRestaurants.map(restaurant => `
+                    <div class="restaurant-card" onclick="openRestaurantMenu(${restaurant.id})">
+                        <div class="restaurant-image" style="background: ${restaurant.gradient}">
+                            <div style="font-size: 5rem;">${restaurant.icon}</div>
+                            <div class="restaurant-badge">${restaurant.badge}</div>
+                            ${restaurant.discount ? `<div class="discount-badge">${restaurant.discount}</div>` : ''}
+                        </div>
+                        <div class="restaurant-info">
+                            <div class="restaurant-name">${restaurant.name}</div>
+                            <div class="restaurant-cuisines">${restaurant.cuisines}</div>
+                            <div class="restaurant-meta">
+                                <div class="rating">⭐ ${restaurant.rating}</div>
+                                <div class="delivery-info">🕐 ${restaurant.deliveryTime}</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize
+        loadRestaurants();
+        updateCart();
+    </script>
+</body>
+</html>
